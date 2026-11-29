@@ -1,4 +1,4 @@
-"""Train the household energy consumption model and save it to model.joblib."""
+
 import numpy as np
 import pandas as pd
 import joblib
@@ -41,7 +41,7 @@ def main():
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=0.2, random_state=42)
 
-    # min_samples_leaf keeps the saved model small enough for GitHub (<100 MB)
+    
     model = RandomForestRegressor(n_estimators=20, min_samples_leaf=10,
                                   n_jobs=-1, random_state=42)
     model.fit(X_train, y_train)
@@ -50,11 +50,11 @@ def main():
     print("MAE:", mean_absolute_error(y_test, y_pred))
     print("R2 :", r2_score(y_test, y_pred))
 
-    # Save model + feature order
+  
     joblib.dump({"model": model, "features": list(X.columns)},
                 "model.joblib", compress=3)
 
-    # Plots for the README
+   
     plt.figure(figsize=(8, 4))
     plt.plot(y_test.values[:100], label="Actual")
     plt.plot(y_pred[:100], label="Predicted")
