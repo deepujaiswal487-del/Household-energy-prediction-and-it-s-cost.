@@ -1,4 +1,4 @@
-"""Streamlit app: predict household energy consumption and estimate the bill."""
+
 import os
 import joblib
 import pandas as pd
@@ -48,7 +48,7 @@ if st.button("Predict"):
     }])[features]
 
     power_kw = model.predict(row)[0]
-    units_kwh = power_kw * hours_used   # kW x hours = kWh
+    units_kwh = power_kw * hours_used   
     bill = units_kwh * rate
 
     st.metric("Predicted active power", f"{power_kw:.3f} kW")
