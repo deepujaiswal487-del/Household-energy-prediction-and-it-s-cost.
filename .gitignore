@@ -1,0 +1,8 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+.DS_Store
+# Raw dataset is ~130 MB - too big for GitHub, download it separately
+household_power_consumption.csv
+household_power_consumption.txt
